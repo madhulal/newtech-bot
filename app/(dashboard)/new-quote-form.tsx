@@ -11,6 +11,10 @@ interface CustomerLookupResult {
   email: string | null;
 }
 
+function emptyToUndefined(value: string): string | undefined {
+  return value === "" ? undefined : value;
+}
+
 export interface NewQuoteFormProps {
   initialCustomerId?: string;
   initialApplicant?: IndividualHealthFormData["applicant"];
@@ -23,7 +27,7 @@ export function NewQuoteForm({
   initialApplicant,
   initialCoverage,
   parentRequestId,
-}: NewQuoteFormProps) {
+}: Readonly<NewQuoteFormProps>) {
   const router = useRouter();
   const [phone, setPhone] = useState(initialApplicant?.phone ?? "");
   const [customerId, setCustomerId] = useState(initialCustomerId ?? "");
@@ -65,7 +69,7 @@ export function NewQuoteForm({
 
     const requestData = {
       productType: "individual_health" as const,
-      applicant: { fullName, dateOfBirth, phone, email: email || undefined },
+      applicant: { fullName, dateOfBirth, phone, email: emptyToUndefined(email) },
       coverage: { tier, sumInsuredAed, dependents, preExistingConditions, smoker },
     };
 
@@ -73,7 +77,7 @@ export function NewQuoteForm({
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        customerId: customerId || undefined,
+        customerId: emptyToUndefined(customerId),
         parentRequestId,
         requestData,
       }),
@@ -83,7 +87,7 @@ export function NewQuoteForm({
       const { requestId } = (await res.json()) as { requestId: string };
       router.push(`/quotes/${requestId}`);
     } else {
-      const body = await res.json();
+      const body = (await res.json()) as { error?: unknown };
       setError(typeof body.error === "string" ? body.error : "Submission failed");
       setSubmitting(false);
     }

@@ -1,17 +1,18 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { auth, signOut } from "@/src/auth";
 
-export default async function DashboardLayout({ children }: { children: ReactNode }) {
+export default async function DashboardLayout({ children }: Readonly<{ children: ReactNode }>) {
   const session = await auth();
 
   return (
     <div>
       <nav>
-        <a href="/">New Quote</a> | <a href="/history">History</a>
+        <Link href="/">New Quote</Link> | <Link href="/history">History</Link>
         {session?.user?.role === "manager" && (
           <>
             {" "}
-            | <a href="/admin/audit">Audit Log</a>
+            | <Link href="/admin/audit">Audit Log</Link>
           </>
         )}
         {" — "}

@@ -1,6 +1,6 @@
 import type { NextAuthConfig } from "next-auth";
 
-// Edge-safe: no database imports here, so middleware.ts can use this on the
+// Edge-safe: no database imports here, so proxy.ts can use this on the
 // edge runtime. The Credentials provider's authorize() (which needs DB access)
 // lives in auth.ts, not here.
 export const authConfig: NextAuthConfig = {

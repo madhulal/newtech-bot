@@ -5,7 +5,7 @@ export const metadata = {
   description: "Internal staff tool for comparing insurer quotes",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
       <body>{children}</body>

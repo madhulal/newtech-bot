@@ -79,7 +79,7 @@ quote-aggregator/
         index.ts                    (registry)
       productSchemas/
         individualHealth.ts         (Zod schema + form field metadata)
-  middleware.ts
+  proxy.ts                          (route protection — Next.js 16's renamed "middleware" convention)
   tests/
     piiRedaction.test.ts
     normalizer.test.ts

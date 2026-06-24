@@ -3,7 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-export function RecommendButton({ requestId, resultId }: { requestId: string; resultId: string }) {
+export function RecommendButton({
+  requestId,
+  resultId,
+}: Readonly<{ requestId: string; resultId: string }>) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
 

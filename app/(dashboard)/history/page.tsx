@@ -1,16 +1,16 @@
-import { eq, like, or } from "drizzle-orm";
+import { eq, like, or, type SQL } from "drizzle-orm";
 import Link from "next/link";
 import { db } from "@/src/db/client";
 import { customers, quoteRequests } from "@/src/db/schema";
 
 export default async function HistoryPage({
   searchParams,
-}: {
+}: Readonly<{
   searchParams: Promise<{ phone?: string; customerName?: string }>;
-}) {
+}>) {
   const { phone, customerName } = await searchParams;
 
-  const conditions = [];
+  const conditions: SQL[] = [];
   if (phone) conditions.push(like(customers.phone, `%${phone}%`));
   if (customerName) conditions.push(like(customers.fullName, `%${customerName}%`));
 

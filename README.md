@@ -69,9 +69,34 @@ Open `http://localhost:3000` — you'll be redirected to `/login`.
 | `pnpm build` / `pnpm start` | Production build / run |
 | `pnpm test` | Run the Vitest suite |
 | `pnpm test:coverage` | Run tests with coverage (reports under `src/services/**`) |
+| `pnpm test:e2e` | Run the Playwright end-to-end suite |
 | `pnpm lint` / `pnpm lint:fix` | Biome check / autofix |
 | `pnpm typecheck` | `tsc --noEmit` |
 | `pnpm db:seed` | Apply the schema and seed demo data |
+
+## End-to-end tests (Playwright)
+
+`pnpm test:e2e` runs the full staff workflow against a real dev server on a
+dedicated port (3100) and a dedicated test database
+(`data/e2e-test.db`) — it won't touch whatever you've seeded for manual use.
+
+What it covers: login (correct/incorrect credentials, no OAuth button),
+route protection while logged out (every page and `/api/quotes` redirect to
+`/login`), customer lookup/autofill, submitting a new quote and seeing both
+simulated connectors respond, the `needs_review` styling and missing
+recommend action, marking a result as recommended, resubmit-with-changes
+(linked version chain, different premium), history filtering, and the
+manager-only audit log (RBAC on both the page and the API, plus an assertion
+that no raw PII ever appears in `details`).
+
+`e2e/global-setup.ts` seeds the test DB with fixed credentials (not the
+demo seed's random ones) and logs in once per role via the real UI, saving
+the session as Playwright `storageState` for every spec to reuse. This is
+deliberate, not just a speed optimization: `/api/auth/*` is rate-limited
+(10 requests/60s — see `src/services/rateLimit.ts`), and every unproxied
+local request collapses into the same rate-limit bucket (no
+`x-forwarded-for` header to key on), so a suite that logged in via the UI
+for every test would eventually trip the limiter itself.
 
 ## Architecture notes
 
